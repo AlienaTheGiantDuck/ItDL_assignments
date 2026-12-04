@@ -216,7 +216,7 @@ print(f"X_text_onehot shape: {X_text_onehot.shape}, y_text_onehot shape: {y_text
 # ---
 # ## NOTES 
 # * `generate_images` generates different 28 x 28 pixel images with operators "+" and "-" (but also for * and /?)
-# * `to_padded_chars` ....
+# * `to_padded_chars` Pads the characters with '' a.k.a. spaces to make sure every answer query is a string of length 3.
 # * `create_data` creates the dataset of arithmetic problems and their corresponding answers. The answers are stored as text and image
 # * `display_sample` displays a random sample of the query/answer pairs
 # * `encode_labels` (helper function) converts the text queries/answers into one-hot encoding representations so they can be processed using RNNs
@@ -756,9 +756,6 @@ _, _, _, _, table50img3 = experiment_image2text(
 
 # %%
 print(table50img3)
-
-# %% [markdown]
-# ### Run experiments
 
 # %% [markdown]
 # ---
