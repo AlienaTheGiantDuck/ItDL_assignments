@@ -408,6 +408,9 @@ def experiment_function(test_size = 0.25, random_state=67, epochs = 10, plot = F
     return (model, X_test, y_test, history, failure_table)
 
 # %% [markdown]
+# ### Run experiments
+
+# %% [markdown]
 # Experiment 1: Three different splits for 100 epochs.
 
 # %%
@@ -465,7 +468,7 @@ print(table90nr3)
 # We use a CNN to convert the image to vectors of features before passing it to the LSTM 
 
 # %%
-## Your code: Implement and evaluate the Image-to-Text RNN model
+## Implemented and evaluated the Image-to-Text RNN model
 class Image2TextRNN(nn.Module):
     def __init__(self, 
                  vocab_size = len(unique_characters), 
@@ -695,6 +698,9 @@ def experiment_image2text(test_size = 0.25, random_state=67, epochs = 10, plot =
 # %% [markdown]
 # Experiment for the three different test splits 
 
+# %% [markdown]
+# ### Run experiments
+
 # %%
 _, _, _, _, table50img = experiment_image2text(
     test_size= 0.50,
@@ -777,7 +783,7 @@ print(table50img3)
 # - padding = 1
 
 # %%
-## Your code: Implement and evaluate the Text-to-Image RNN model
+## Implemented and evaluated the Text-to-Image RNN model
 class Text2ImageRNN(nn.Module):
     def __init__(self, 
                  vocab_size = len(unique_characters), 
@@ -843,7 +849,7 @@ class Text2ImageRNN(nn.Module):
 # For the text2image experiments, the following change things:
 # - y_img as output
 # - We don't do classification, so no more CrossEntropy loss. Use MSE loss
-# - WE can't really distinguish between sequence and character loss?
+# - We can't really distinguish between sequence and character loss
 
 # %%
 def experiment_text2image(test_size = 0.25, random_state=67, epochs = 10, plot = False, verbose = False, table = False, nr_layers = 1, dropout = 0.0, batch_size = 128):
@@ -944,6 +950,9 @@ def experiment_text2image(test_size = 0.25, random_state=67, epochs = 10, plot =
     test_pred = torch.cat(predictions, dim = 0)
 
     return model, X_test, y_test, test_pred, history, X_test_text
+
+# %% [markdown]
+# ### Run experiments
 
 # %%
 _, X_test, y_test, predictions, history, X_test_text= experiment_text2image(test_size=0.50, epochs=50, plot=True, verbose = False)
